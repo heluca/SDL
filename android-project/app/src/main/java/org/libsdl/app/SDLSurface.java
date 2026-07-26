@@ -3,6 +3,7 @@ package org.libsdl.app;
 
 import android.content.Context;
 import android.content.pm.ActivityInfo;
+import android.graphics.PixelFormat;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
@@ -45,16 +46,17 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
         super(context);
         getHolder().addCallback(this);
 
+        setZOrderMediaOverlay(true);  // Write
         setFocusable(true);
         setFocusableInTouchMode(true);
         requestFocus();
         setOnKeyListener(this);
-        setOnTouchListener(this);
+        //setOnTouchListener(this);  // Write: MainActivity installs its own touch listener
 
         mDisplay = ((WindowManager)context.getSystemService(Context.WINDOW_SERVICE)).getDefaultDisplay();
         mSensorManager = (SensorManager)context.getSystemService(Context.SENSOR_SERVICE);
 
-        setOnGenericMotionListener(SDLActivity.getMotionListener());
+        //setOnGenericMotionListener(SDLActivity.getMotionListener());  // Write: app handles hover/motion itself
 
         // Some arbitrary defaults to avoid a potential division by zero
         mWidth = 1.0f;
@@ -72,7 +74,7 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
         setFocusableInTouchMode(true);
         requestFocus();
         setOnKeyListener(this);
-        setOnTouchListener(this);
+        //setOnTouchListener(this);  // Write: don't steal the touch listener back from MainActivity on resume
         enableSensor(Sensor.TYPE_ACCELEROMETER, true);
     }
 
@@ -84,6 +86,7 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
     @Override
     public void surfaceCreated(SurfaceHolder holder) {
         Log.v("SDL", "surfaceCreated()");
+        holder.setFormat(PixelFormat.RGBA_8888);  // Write: default is RGB_565 (!)
         SDLActivity.onNativeSurfaceCreated();
     }
 

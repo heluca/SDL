@@ -214,7 +214,9 @@ typedef struct
 
 static Uint32 SDL_DefaultGraphicsBackends(SDL_VideoDevice *_this)
 {
-#if (defined(SDL_VIDEO_OPENGL) && defined(__MACOSX__)) || (defined(__IPHONEOS__) && !TARGET_OS_MACCATALYST) || defined(__ANDROID__) || defined(__NACL__)
+/* Write: don't force SDL_WINDOW_OPENGL on Android -- the app passes it explicitly when GL
+   rendering is enabled, and needs a plain window (SDL_GetWindowSurface) for its SW blitter */
+#if (defined(SDL_VIDEO_OPENGL) && defined(__MACOSX__)) || (defined(__IPHONEOS__) && !TARGET_OS_MACCATALYST) || defined(__NACL__)
     if (_this->GL_CreateContext) {
         return SDL_WINDOW_OPENGL;
     }

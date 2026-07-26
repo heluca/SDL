@@ -654,6 +654,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         super.onBackPressed();
     }
 
+    /* Write: don't intercept volume/camera/zoom keys -- the app uses volume keys itself
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
 
@@ -666,13 +667,14 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN ||
             keyCode == KeyEvent.KEYCODE_VOLUME_UP ||
             keyCode == KeyEvent.KEYCODE_CAMERA ||
-            keyCode == KeyEvent.KEYCODE_ZOOM_IN || /* API 11 */
-            keyCode == KeyEvent.KEYCODE_ZOOM_OUT /* API 11 */
+            keyCode == KeyEvent.KEYCODE_ZOOM_IN ||
+            keyCode == KeyEvent.KEYCODE_ZOOM_OUT
             ) {
             return false;
         }
         return super.dispatchKeyEvent(event);
     }
+    */
 
     /* Transition to next state */
     public static void handleNativeState() {
@@ -1389,6 +1391,9 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         }
         return SDLActivity.mSurface.getNativeSurface();
     }
+
+    /* Write: give the app access to the SDL surface view for its own input listeners */
+    public static SDLSurface getSDLSurfaceView() { return SDLActivity.mSurface; }
 
     // Input
 
