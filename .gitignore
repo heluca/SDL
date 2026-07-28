@@ -180,6 +180,7 @@ test/testyuv
 test/torturethread
 
 builddir/
+MacRelease/
 !build-scripts/
 debian/*.debhelper.log
 debian/*.substvars
